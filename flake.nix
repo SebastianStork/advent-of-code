@@ -9,22 +9,26 @@
   };
 
   outputs =
-    {
-      nixpkgs,
-      inputs,
-      ...
-    }:
+    { nixpkgs, inputs, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
     in
     {
       devShells.${system}.default = pkgs.mkShellNoCC {
-        packages = [ pkgs.stow ];
         shellHook = ''
-          mkdir --parents .nix/inputs
-          ln --symbolic --force --no-dereference "${inputs}" .nix/inputs/package-src
-          stow --dir=.nix/inputs --target=./. --restow package-src
+          for source in "${inputs}"/*; do
+            [ -d "$source" ] || continue
+            year="''${source##*/}"
+            [ -d "$year" ] || continue
+
+            target="$year/inputs"
+            if [ -e "$target" ] && [ ! -L "$target" ]; then
+              printf 'Skipping %s: already exists and is not a symlink\n' "$target" >&2
+              continue
+            fi
+            ln --symbolic --force --no-target-directory "$source" "$target"
+          done
         '';
       };
 
