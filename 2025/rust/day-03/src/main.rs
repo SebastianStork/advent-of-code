@@ -1,7 +1,7 @@
 use std::fs;
 
 fn main() {
-    let banks = parse_input(&fs::read_to_string("../../inputs/03.txt").unwrap());
+    let banks = parse_input(&fs::read_to_string("../../inputs/day-03.txt").unwrap());
 
     println!("Total output joltage: {}", total_joltage(&banks, 2));
     println!("New total output joltage: {}", total_joltage(&banks, 12));

@@ -33,7 +33,7 @@ impl Range {
 }
 
 fn main() {
-    let (ranges, available_ids) = parse_input(&fs::read_to_string("../../inputs/05.txt").unwrap());
+    let (ranges, available_ids) = parse_input(&fs::read_to_string("../../inputs/day-05.txt").unwrap());
     let ranges = merge_overlapping_ranges(ranges);
 
     println!(

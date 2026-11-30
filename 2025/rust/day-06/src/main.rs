@@ -34,7 +34,7 @@ impl Problem {
 }
 
 fn main() {
-    let content = &mut fs::read_to_string("../../inputs/06.txt").unwrap();
+    let content = &mut fs::read_to_string("../../inputs/day-06.txt").unwrap();
 
     println!("Grand total 1: {}", grand_total(&parse_input_v1(content)));
     println!("Grand total 2: {}", grand_total(&parse_input_v2(content)));

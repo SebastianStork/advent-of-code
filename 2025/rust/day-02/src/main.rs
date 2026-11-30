@@ -1,7 +1,7 @@
 use std::fs;
 
 fn main() {
-    let ranges = parse_input(&fs::read_to_string("../../inputs/02.txt").unwrap());
+    let ranges = parse_input(&fs::read_to_string("../../inputs/day-02.txt").unwrap());
 
     println!("Sum1: {}", sum_of_invalid_ids(&ranges, is_mirrored_number));
     println!(

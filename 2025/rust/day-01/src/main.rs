@@ -4,7 +4,7 @@ const STARTING_POSITION: i32 = 50;
 const DIAL_RANGE: i32 = 100;
 
 fn main() {
-    let rotations = parse_rotations(&fs::read_to_string("../../inputs/01.txt").unwrap());
+    let rotations = parse_rotations(&fs::read_to_string("../../inputs/day-01.txt").unwrap());
 
     println!("Password1: {}", count_zero_positions(&rotations));
     println!("Password2: {}", count_zero_clicks(&rotations));

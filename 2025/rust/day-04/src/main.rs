@@ -42,7 +42,7 @@ impl Roll {
 }
 
 fn main() {
-    let grid = parse_input(&fs::read_to_string("../../inputs/04.txt").unwrap());
+    let grid = parse_input(&fs::read_to_string("../../inputs/day-04.txt").unwrap());
     let rolls = build_graph(grid);
 
     println!(
