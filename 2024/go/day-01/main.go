@@ -10,7 +10,7 @@ import (
 )
 
 func readInput() (leftList, rightList []int, err error) {
-	content, err := os.ReadFile("input")
+	content, err := os.ReadFile("../../inputs/day-01.txt")
 	if err != nil {
 		return
 	}

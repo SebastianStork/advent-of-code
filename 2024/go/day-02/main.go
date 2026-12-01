@@ -9,7 +9,7 @@ import (
 )
 
 func readInput() ([][]int, error) {
-	content, err := os.ReadFile("input")
+	content, err := os.ReadFile("../../inputs/day-02.txt")
 	if err != nil {
 		return nil, err
 	}

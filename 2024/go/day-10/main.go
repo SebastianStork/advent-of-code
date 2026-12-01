@@ -12,7 +12,7 @@ type position struct {
 }
 
 func readInput() (topographicMap [][]int, trailheads []position, err error) {
-	content, err := os.ReadFile("input")
+	content, err := os.ReadFile("../../inputs/day-10.txt")
 	if err != nil {
 		return
 	}

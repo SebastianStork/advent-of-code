@@ -19,7 +19,7 @@ func isNotNumber(c rune) bool {
 }
 
 func readInput() (equations []equation, err error) {
-	content, err := os.ReadFile("input")
+	content, err := os.ReadFile("../../inputs/day-07.txt")
 	if err != nil {
 		return
 	}

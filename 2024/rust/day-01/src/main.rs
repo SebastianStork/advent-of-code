@@ -39,7 +39,7 @@ fn get_similarity_score(list1: &Vec<u32>, list2: &Vec<u32>) -> u32 {
 }
 
 fn read_input() -> (Vec<u32>, Vec<u32>) {
-    let contents = fs::read_to_string("./input").unwrap();
+    let contents = fs::read_to_string("../../inputs/day-01.txt").unwrap();
     let lines = contents.lines();
 
     let mut list1 = vec![];

@@ -8,7 +8,7 @@ import (
 )
 
 func readInput() ([][]rune, error) {
-	content, err := os.ReadFile("input")
+	content, err := os.ReadFile("../../inputs/day-04.txt")
 	if err != nil {
 		return nil, err
 	}

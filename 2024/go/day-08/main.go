@@ -12,7 +12,7 @@ type position struct {
 }
 
 func readInput() (antennas map[rune][]position, dimensions position, err error) {
-	content, err := os.ReadFile("input")
+	content, err := os.ReadFile("../../inputs/day-08.txt")
 	if err != nil {
 		return
 	}

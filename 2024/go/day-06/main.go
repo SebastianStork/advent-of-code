@@ -26,7 +26,7 @@ const (
 )
 
 func readInput() (area [][]rune, start state, err error) {
-	content, err := os.ReadFile("input")
+	content, err := os.ReadFile("../../inputs/day-06.txt")
 	if err != nil {
 		return
 	}

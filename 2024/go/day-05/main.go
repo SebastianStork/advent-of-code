@@ -24,7 +24,7 @@ func main() {
 }
 
 func readInput() (rules map[int][]int, updates [][]int, err error) {
-	content, err := os.ReadFile("input")
+	content, err := os.ReadFile("../../inputs/day-05.txt")
 	if err != nil {
 		return
 	}

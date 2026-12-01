@@ -20,7 +20,7 @@ fn main() {
 }
 
 fn read_input() -> Vec<Vec<u8>> {
-    let contents = fs::read_to_string("./input").unwrap();
+    let contents = fs::read_to_string("../../inputs/day-02.txt").unwrap();
 
     let line_to_levels = |line: &str| {
         line.split(" ")
