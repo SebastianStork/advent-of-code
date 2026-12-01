@@ -1,18 +1,12 @@
 import "../../inputs/day-01.txt" as input : Str
 
-parse_id = |line|
-	match U64.from_str(line) {
-		Ok(id) => id
-		Err(_) => crash "Invalid ID: ${line}"
-	}
-
 main! = |_args| {
 	ids = input
 		.trim()
 		.split_on("\n")
-		.map(parse_id)
+		.map_try(U64.from_str) ?? crash "invalid input"
 
-	counts_by_id = ids.fold(Dict.empty(), |counts, id| counts.update(id, |previous| Ok(previous.ok_or(0) + 1.U64)))
+	counts_by_id = ids.fold(Dict.empty(), |counts, id| counts.update(id, |count| Ok(count.ok_or(0) + 1.U64)))
 
 	sorted_ids = counts_by_id
 		.to_list()
