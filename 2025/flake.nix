@@ -9,11 +9,7 @@
   };
 
   outputs =
-    {
-      nixpkgs,
-      rust-overlay,
-      ...
-    }:
+    { nixpkgs, rust-overlay, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {

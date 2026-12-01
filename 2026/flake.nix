@@ -3,7 +3,8 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
   };
 
-  outputs = { nixpkgs, ... }:
+  outputs =
+    { nixpkgs, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -30,16 +31,16 @@
         '';
 
         postFixup = ''
-          wrapProgram "$out/bin/roc" --prefix PATH : ${pkgs.lib.makeBinPath [
-            pkgs.coreutils
-            pkgs.stdenv.cc
-          ]}
+          wrapProgram "$out/bin/roc" --prefix PATH : ${
+            pkgs.lib.makeBinPath [
+              pkgs.coreutils
+              pkgs.stdenv.cc
+            ]
+          }
         '';
       });
     in
     {
-      devShells.${system}.roc = pkgs.mkShellNoCC {
-        packages = [ roc ];
-      };
+      devShells.${system}.roc = pkgs.mkShellNoCC { packages = [ roc ]; };
     };
 }

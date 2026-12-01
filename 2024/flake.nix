@@ -9,11 +9,7 @@
   };
 
   outputs =
-    {
-      nixpkgs,
-      rust-overlay,
-      ...
-    }:
+    { nixpkgs, rust-overlay, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -27,9 +23,7 @@
           ];
         };
 
-        go = pkgs.mkShellNoCC {
-          packages = [ pkgs.go ];
-        };
+        go = pkgs.mkShellNoCC { packages = [ pkgs.go ]; };
 
         rust =
           let
