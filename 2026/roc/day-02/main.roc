@@ -1,7 +1,9 @@
 import "../../inputs/day-02.txt" as puzzle_input : Str
 
 main! = |_args| {
-	echo!("Part 1: ${(parse_input(puzzle_input) |> part1).to_str()}\n")
+	input = parse_input(puzzle_input)
+	echo!("Part 1: ${part1(input).to_str()}\n")
+	echo!("Part 2: ${part2(input).to_str()}\n")
 	Ok({})
 }
 
@@ -41,7 +43,22 @@ part1 = |program| {
 	total_distance
 }
 
+part2 : List(U8) -> U64
+part2 = |program| {
+	non_red_colors = Set.from_list(program).remove(0)
+
+	full_cycles = program.len() - non_red_colors.len()
+	transition_steps = non_red_colors.to_list().sort_reversed() |> part1
+
+	full_cycles * color_cycle_length.to_u64() + transition_steps
+}
+
 expect parse_input("obbvb") |> part1 == 16
 expect parse_input("roygbv") |> part1 == 11
 expect parse_input("vbgyor") |> part1 == 30
 expect parse_input("vvvvvv") |> part1 == 35
+
+expect parse_input("rrbbyy") |> part2 == 32
+expect parse_input("vrvbvg") |> part2 == 33
+expect parse_input("groovyyoyo") |> part2 == 55
+expect parse_input("roygbvroygbvroygbv") |> part2 == 103
