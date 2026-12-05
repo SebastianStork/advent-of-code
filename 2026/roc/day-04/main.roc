@@ -15,26 +15,16 @@ parse_input = |input| input
 	.split_on("\n")
 	.map(Str.to_utf8)
 
-split_at_every : Barcode, U64 -> List(List(U8))
-split_at_every = |barcode, chunk_len| {
-	if barcode.len() <= chunk_len {
-		[barcode.concat(List.repeat('?', chunk_len - barcode.len()))]
-	} else {
-		{ before, others } = barcode.split_at(chunk_len)
-		[before].concat(others |> split_at_every(chunk_len))
-	}
-}
-
 colors_match : List(U8) -> Bool
 colors_match = |colors| (colors |> Set.from_list).remove('?').len() <= 1
 
 repeats_every : Barcode, U64 -> Bool
 repeats_every = |barcode, pattern_len| {
-	chunks = split_at_every(barcode, pattern_len)
+	chunks = barcode.chunks_of(pattern_len)
 	positions = (0..<pattern_len).iter() |> List.from_iter
 	positions.all(
 		|position| {
-			colors = chunks.map(|chunk| chunk.get(position) ?? crash "invalid state")
+			colors = chunks.map(|chunk| chunk.get(position) ?? '?')
 			colors_match(colors)
 		},
 	)
