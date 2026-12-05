@@ -3,6 +3,7 @@ import "../../inputs/day-05.txt" as puzzle_input : Str
 main! = |_args| {
 	buttons = parse_input(puzzle_input)
 	echo!("Part 1: ${part1(buttons).to_str()}\n")
+	echo!("Part 2: ${part2(buttons).to_str()}\n")
 	Ok({})
 }
 
@@ -44,12 +45,28 @@ apply_button = |num, button| match button {
 
 part1 : List(Button) -> U64
 part1 = |buttons| {
-	buttons.join_map(|button1|
-		buttons.join_map(|button2|
-			buttons.map(|button3|
-				[button1, button2, button3].fold(0, apply_button))))
-		|> Set.from_list
-		.to_list().sum()
+	press_once = |numbers| numbers.to_list().join_map(|current| buttons.map(|button| apply_button(current, button))) |> Set.from_list
+
+	after_one = Set.from_list([0]) |> press_once
+	after_two = after_one |> press_once
+	after_three = after_two |> press_once
+
+	after_one.union(after_two).union(after_three).to_list().sum()
 }
 
+reachable_numbers : List(Button), U64 -> Set(U64)
+reachable_numbers = |buttons, upper_bound| {
+	visit = |current, seen| if current > upper_bound or seen.contains(current) {
+		seen
+	} else {
+		buttons.fold(seen.insert(current), |seen_so_far, button| visit(apply_button(current, button), seen_so_far))
+	}
+
+	visit(0, Set.empty())
+}
+
+part2 : List(Button) -> U64
+part2 = |buttons| reachable_numbers(buttons, 9999).to_list().sum()
+
 expect "[9] [*9] [/2] [1->9] [oct] [bksp]" |> parse_input |> part1 == 4268
+expect "[9] [*9] [/2] [1->9] [oct] [bksp]" |> parse_input |> part2 == 35332647
