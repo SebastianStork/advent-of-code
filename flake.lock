@@ -3,10 +3,10 @@
     "inputs": {
       "flake": false,
       "locked": {
-        "lastModified": 1796646796,
-        "narHash": "sha256-fYrxAUAz20lXfnoKps8a0AV191IUaz1Yf6pAxzS+F3c=",
+        "lastModified": 1796721741,
+        "narHash": "sha256-Ly8aB3vNFPrKb3OozYNbc3OBzaoCw6QwR5THApOdr/8=",
         "ref": "refs/heads/main",
-        "rev": "7f5f97ddd920f6cd99478d4ed94ab182c663e979",
+        "rev": "4ab8efee6820d1f70c4204b59ccd459f57032d67",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/SebastianStork/advent-of-code-inputs.git"
