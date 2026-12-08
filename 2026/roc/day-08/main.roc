@@ -9,23 +9,13 @@ main! = |_args| {
 Password_Parameters : { seed : Str, start : U64, length : U64 }
 
 parse_input : Str -> Password_Parameters
-parse_input = |input| {
-	lines = input.trim().split_on("\n")
-
-	seed = match lines.get(0) ?? crash "invalid input" {
-		"Seed: ${s}" => s
-		_ => crash "invalid input"
+parse_input = |input| match input.trim() {
+	"Seed: ${seed}\nPassword start: ${start_text}\nPassword length: ${length_text}" => {
+		start = U64.from_str(start_text) ?? crash "invalid password start"
+		length = U64.from_str(length_text) ?? crash "invalid password length"
+		{ seed, start, length }
 	}
-	start = match lines.get(1) ?? crash "invalid input" {
-		"Password start: ${string}" => U64.from_str(string) ?? crash "invalid number"
-		_ => crash "invalid input"
-	}
-	length = match lines.get(2) ?? crash "invalid input" {
-		"Password length: ${string}" => U64.from_str(string) ?? crash "invalid number"
-		_ => crash "invalid input"
-	}
-
-	{ seed, start, length }
+	_ => crash "invalid input"
 }
 
 substring : Str, U64, U64 -> Str
